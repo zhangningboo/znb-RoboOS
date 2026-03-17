@@ -23,15 +23,20 @@ def publish_task():
         return jsonify({"statis": "success"}), 200
     try:
         data = request.get_json()
+        print('publish_task Received data:', data)
         if not data or "task" not in data:
             return jsonify({"error": "Invalid request - 'task' field required"}), 400
-        if not isinstance(data["task"], list):
+        if not isinstance(data["task"], list):  # 单任务转位多任务
             data["task"] = [data["task"]]
 
-        for task in data["task"]:
+        for task in data["task"]:  # 遍历任务
             if not isinstance(task, str):
                 return jsonify({"error": "Invalid task format - must be a string"}), 400
-            subtask_list = master_agent.publish_global_task(data["task"])
+            try:
+                subtask_list = master_agent.publish_global_task(data["task"])
+            except Exception as e:
+                print("Error publishing task:", str(e))
+                return jsonify({"error": "Failed to publish task", "details": str(e)}), 500
 
         return jsonify(
             {

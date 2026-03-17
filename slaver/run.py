@@ -34,6 +34,7 @@ class RobotManager:
         self.heartbeat_interval = 60
         self.lock = threading.Lock()
         self.model = self._gat_model_info_from_config()
+        print("--------Model initialized:", self.model)
         self.tools = None
         self.tools_path = None
 

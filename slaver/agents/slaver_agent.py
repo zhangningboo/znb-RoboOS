@@ -446,6 +446,7 @@ You have been provided with these additional arguments, that you can access usin
                 ],
             },
         ]
+        print("-------input_messages:", input_messages)
         facts_message = self.model(input_messages)
 
         message_prompt_plan = {
@@ -464,6 +465,7 @@ You have been provided with these additional arguments, that you can access usin
                 }
             ],
         }
+        print("message_prompt_plan:", message_prompt_plan)
         plan_message = self.model([message_prompt_plan], stop_sequences=["<end_plan>"])
         return input_messages, facts_message, plan_message
 

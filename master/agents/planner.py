@@ -13,6 +13,7 @@ class GlobalTaskPlanner:
         name: Optional[str] = "GlobalTaskPlanner0",
     ) -> None:
         """Initialize the GlobalTaskPlanner."""
+        self.znb_call_num = 0
         self.name = name
         if not isinstance(config, Dict):
             config = self._init_config(config)
@@ -109,6 +110,7 @@ class GlobalTaskPlanner:
                 ],
             },
         ]
+        print("Master Agent Received Task:", task)
         response = self.global_model.chat.completions.create(
             model=self.model_name,
             messages=messages,
@@ -116,6 +118,8 @@ class GlobalTaskPlanner:
             top_p=1.0,
             max_tokens=8192,
         )
+        self.znb_call_num += 1
+        print(f"Master Agent Received Response (Call {self.znb_call_num}):", response)
         return response.choices[0].message.content
 
 
